@@ -4,6 +4,8 @@ description: Generate local speech files with Phonon through Moonshine Voice usi
 license: GPL-3.0-or-later
 metadata:
   agent-skills-exchange-dependencies: dependencies.json
+  repository: https://github.com/agent-skills-exchange/phonon-voice
+  maintainer: agent-skills-exchange
 ---
 
 # Local speech generation

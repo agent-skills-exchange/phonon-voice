@@ -1,0 +1,35 @@
+name: Skill tests
+
+on:
+  push:
+    branches: [main, development/phonon-voice]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Python 3.12 asset checks
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, Node 24
+        with:
+          persist-credentials: false
+      - name: Select Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6, Node 24
+        with:
+          python-version: '3.12'
+      - name: Run offline tests without model dependencies
+        run: python -B -m unittest discover -s tests -v
+      - name: Validate JSON and wheel-lock identity
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root = Path('.')
+          metadata = json.loads((root / 'dependencies.json').read_text())
+          for item in metadata['lockfiles']:
+              assert hashlib.sha256((root / item['path']).read_bytes()).hexdigest() == item['sha256']
+          PY

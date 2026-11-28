@@ -2,6 +2,7 @@
 
 An independent, public-facing Agent Skills package for local speech generation.
 Original code and documentation are GPL-3.0-or-later. Assisted-by: Briar.
+See [LICENSE](LICENSE) and [third-party licensing notes](LICENSING.md).
 
 Phonon is Gradium's small speech-generation model. Moonshine Voice supplies the
 runtime used here. Bryony is a stock British voice. The selected recipe uses
