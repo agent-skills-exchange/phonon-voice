@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "features": ["local-render"],
+  "platforms": [{"id": "linux-x86-64", "os": "linux", "distribution": "Ubuntu", "version": {"scheme": "exact", "constraint": "24.04.4 with glibc 2.39"}, "architectures": ["x86_64"], "applies_to": ["local-render"], "support": {"status": "declared", "evidence": []}}],
+  "hosts": [],
+  "software": [
+    {"id": "python", "kind": "runtime", "version": {"scheme": "pep440", "constraint": "==3.12.*"}, "required": true, "applies_to": ["local-render"], "platforms": ["linux-x86-64"], "installation": {"method": "preinstalled", "package": "CPython 3.12", "source": "https://www.python.org/downloads/", "instructions": "references/setup.md"}},
+    {"id": "moonshine-voice", "kind": "library", "version": {"scheme": "pep440", "constraint": "==0.1.6"}, "required": true, "applies_to": ["local-render"], "platforms": ["linux-x86-64"], "installation": {"method": "manual", "package": "Hash-pinned optional wheel environment including native Moonshine library", "source": "https://pypi.org/project/moonshine-voice/0.1.6/", "instructions": "references/setup.md"}},
+    {"id": "numpy", "kind": "library", "version": {"scheme": "pep440", "constraint": "==2.5.5"}, "required": true, "applies_to": ["local-render"], "platforms": ["linux-x86-64"], "installation": {"method": "manual", "package": "Hash-pinned NumPy wheel", "source": "https://pypi.org/project/numpy/2.5.5/", "instructions": "references/setup.md"}},
+    {"id": "native-system-runtime", "kind": "os-package", "version": {"scheme": "system", "constraint": "Observed glibc 2.39; compatible C/C++ and PortAudio runtime required by SDK imports; clean-host system dependency closure unverified"}, "required": true, "applies_to": ["local-render"], "platforms": ["linux-x86-64"], "installation": {"method": "preinstalled", "package": "Operator-provisioned native shared-library runtime", "source": "https://github.com/moonshine-ai/moonshine", "instructions": "references/setup.md"}},
+    {"id": "phonon-assets", "kind": "runtime", "version": {"scheme": "exact", "constraint": "Operator-reviewed complete asset inventory and SHA-256 hashes in private configuration; no authenticated upstream revision supplied"}, "required": true, "applies_to": ["local-render"], "platforms": ["linux-x86-64"], "installation": {"method": "manual", "package": "Gradium Phonon, Mimi decoder, tokenizer, Bryony stock voice and language assets; separate upstream licences", "source": "https://download.moonshine.ai/tts/phonon/model.json", "instructions": "references/setup.md"}}
+  ],
+  "skills": [],
+  "network": [{"id": "model-provisioning", "destination": "https://download.moonshine.ai/tts/", "purpose": "Separate operator-authorised provisioning only; render.py disables downloads and makes no cloud speech API request", "required": false, "applies_to": ["local-render"]}],
+  "credentials": [],
+  "lockfiles": [{"path": "requirements.lock", "sha256": "76b5c367d97466ae59f8753e3eefd7a77a02771dd7aa19aa96fc578d9138c24e", "format": "pip-requirements-with-hashes", "applies_to": ["local-render"]}]
+}
